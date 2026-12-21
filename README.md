@@ -30,6 +30,7 @@ In India, **out-of-pocket pharmaceutical expenditure accounts for over 50% of di
 ## 📚 Table of Contents
 
 - [Core Features](#-core-features)
+- [Project Structure](#project-structure)
 - [System Architecture](#-system-architecture)
 - [Verified Datasets Provenance](#-verified-datasets-provenance)
 - [Quickstart: Local Installation Guide](#-quickstart-local-installation-guide)
@@ -57,6 +58,18 @@ In India, **out-of-pocket pharmaceutical expenditure accounts for over 50% of di
 | **📷 Packaging OCR & Quality Audit** | OpenCV pipeline assessing brightness, blur (Laplacian variance), and foil glare before running EasyOCR extraction on medicine blister packs. |
 | **📍 Jan Aushadhi Kendra Locator** | Pincode and GPS-assisted Kendra finder using spherical Haversine formulas with a mandatory stock boundary disclaimer. |
 | **🕸️ Medicine Evidence Graph** | SQLite-backed immutable chain linking user query → extraction node → catalogue candidate → attribute verification → price evidence → final decision. |
+
+---
+
+## Project Structure
+
+| Task | Where to start |
+| --- | --- |
+| Trace a request | Follow the FastAPI entry point in [main.py](backend/app/main.py) to [API routes](backend/app/api/) and [services](backend/app/services/). |
+| Check request and response types | Compare the [backend schemas](backend/app/schemas/) with [frontend types](frontend/src/types.ts). |
+| Add a regression test | Find the corresponding module in [backend/tests](backend/tests/), such as `test_search.py` for search behavior. |
+| Inspect source data | See [data](data/) for the CSV files and [quality report](data/data_quality_report.txt). |
+| Change the interface | Start with [App.tsx](frontend/src/App.tsx), then check the [components](frontend/src/components/) and [API client](frontend/src/api.ts). |
 
 ---
 
